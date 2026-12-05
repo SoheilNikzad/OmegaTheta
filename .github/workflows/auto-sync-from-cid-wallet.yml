@@ -18,7 +18,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
 
       - name: Sync latest core from SoheilNikzad/CID-Wallet & apply Ω.Θ overlay
         run: node scripts/sync-from-cid-wallet.mjs
