@@ -1,0 +1,4 @@
+wallet/node_modules/
+wallet/.output/
+wallet/.wxt/
+.DS_Store

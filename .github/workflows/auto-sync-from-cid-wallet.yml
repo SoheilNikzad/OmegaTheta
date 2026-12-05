@@ -1,0 +1,53 @@
+name: Auto-Sync OmegaTheta from CID-Wallet
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout OmegaTheta
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Sync latest core from SoheilNikzad/CID-Wallet & apply Ω.Θ overlay
+        run: node scripts/sync-from-cid-wallet.mjs
+
+      - name: Install wallet dependencies, build & run full test suite
+        working-directory: wallet
+        run: |
+          npm ci
+          npm run build
+          npm test
+
+      - name: Verify OmegaTheta distribution branding & attribution
+        run: node --test test-omegatheta-distribution.js
+
+      - name: Upload built OmegaTheta Chrome extension artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: omegatheta-chrome-mv3
+          path: wallet/.output/chrome-mv3
+
+      - name: Commit & push synced changes if CID-Wallet advanced
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            SHA=$(node -p "require('./SYNC_STATE.json').commitShort")
+            git config user.name "omega-sync-bot"
+            git config user.email "omega-sync-bot@users.noreply.github.com"
+            git add SYNC_STATE.json wallet/
+            git commit -m "chore(sync): auto-update OmegaTheta from CID-Wallet@${SHA}"
+            git push origin main
+          else
+            echo "Already up to date with CID-Wallet"
+          fi

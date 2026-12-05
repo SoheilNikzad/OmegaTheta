@@ -1,0 +1,12 @@
+{
+  "name": "OmegaTheta (Ω.Θ)",
+  "shortName": "OmegaTheta",
+  "symbol": "Ω.Θ",
+  "accentColor": "#F7931A",
+  "rdns": "ir.omega.theta",
+  "firefoxId": "omegatheta@omega.ir",
+  "attributionText": "Powered by CID Wallet",
+  "attributionRepo": "https://github.com/SoheilNikzad/CID-Wallet",
+  "upstreamCoreRepo": "https://github.com/SoheilNikzad/CID-Wallet.git",
+  "defaultChainId": 919193
+}
